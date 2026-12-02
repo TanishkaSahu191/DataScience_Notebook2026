@@ -1,0 +1,34 @@
+from django.shortcuts import render
+#importing http response
+from django.http import HttpResponse,HttpResponseNotFound
+# Create your views here.
+def homepage(request):
+    return  HttpResponse("iam a homepage")
+
+def python_intro(request):
+    return  HttpResponse("blogs about python language")
+
+def django_basic(request):
+    return  HttpResponse("Blogs about django")
+def blogposts(request):
+    return  HttpResponse("blog posts!")
+
+def python_oops(request):
+    return HttpResponse("Python and oops here..")
+#response to be returned from where the response came
+
+#we have created the view but the django does not know when to call this view
+
+#telling django when to call this
+#go to urls.py
+
+
+def blog_post(request,abc):
+    if abc=="python-oops":
+        res="this is python oops post"
+    elif abc=="django-basic":
+        res="this is django post"
+    else:
+        return HttpResponseNotFound("Blog not found")
+
+    return HttpResponse(res)
