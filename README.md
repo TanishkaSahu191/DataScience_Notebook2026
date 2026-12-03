@@ -2,6 +2,7 @@
 
 > Documenting my journey of learning
  - Python
+ - Django
 - NumPy
 - Pandas
 - Matplotlib
