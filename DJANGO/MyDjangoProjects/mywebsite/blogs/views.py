@@ -3,7 +3,7 @@ from django.shortcuts import render
 from django.http import HttpResponse,HttpResponseNotFound
 # Create your views here.
 def homepage(request):
-    return  HttpResponse("iam a homepage")
+    return  HttpResponse("<button>I am a homepage</button> <a href='/allposts'>click here to see all posts</a>")
 
 def python_intro(request):
     return  HttpResponse("blogs about python language")
@@ -27,6 +27,16 @@ def blog_post(request,abc):
     if abc=="python-oops":
         res="this is python oops post"
     elif abc=="django-basic":
+        res="this is django post"
+    else:
+        return HttpResponseNotFound("Blog not found")
+
+    return HttpResponse(res)
+
+def blog_post(request,abc):
+    if abc==1:
+        res="this is python oops post"
+    elif abc==2:
         res="this is django post"
     else:
         return HttpResponseNotFound("Blog not found")

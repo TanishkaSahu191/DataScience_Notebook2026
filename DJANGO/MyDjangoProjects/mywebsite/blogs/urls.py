@@ -3,8 +3,10 @@ from .import views
 urlpatterns=[
     path("allposts",views.blogposts),
     path("",views.homepage),
+    # path("allposts/<int:abc>",views.blog_post),
+    # path("allposts/<str:abc>",views.blog_post),
+    path("allposts/<slug:abc>",views.blog_post),
     
-    path("allposts/<abc>",views.blog_post),
 
 ]
 
