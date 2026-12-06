@@ -2,8 +2,10 @@ from django.shortcuts import render
 #importing http response
 from django.http import HttpResponse,HttpResponseNotFound
 # Create your views here.
+from django.template.loader import render_to_string
 def homepage(request):
-    return  HttpResponse("<button>I am a homepage</button> <a href='/allposts'>click here to see all posts</a>")
+    res_data=render_to_string("blogs/index.html")
+    return  HttpResponse(res_data)
 
 def python_intro(request):
     return  HttpResponse("blogs about python language")
